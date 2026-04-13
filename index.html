@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulfo Bentequatro | Breaking News Philippines</title>
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: #0a0a0a;
+            color: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff0000; /* News Red */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links li a {
+            color: #ddd;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: #ff0000;
+        }
+
+        /* --- SECTIONS LOGIC --- */
+        .page-section {
+            display: none; /* Hidden by default */
+            padding: 40px 0;
+            min-height: 80vh;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page-section.active-section {
+            display: block; /* Show when active */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HOME PAGE --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+        }
+
+        .section-title {
+            border-left: 5px solid #ff0000;
+            padding-left: 15px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* --- NEWS GRID --- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .news-img {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 15px;
+        }
+
+        .tag {
+            background-color: #ff0000;
+            color: white;
+            padding: 3px 8px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .news-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* --- CONTACT FORM --- */
+        .contact-wrapper {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: #0a0a0a;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #ff0000;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0a0a0a;
+            color: #888;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">Tulfo <span>Bentequatro</span></div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')" class="nav-item active" id="nav-home">Home</a></li>
+                <li><a onclick="showSection('news')" class="nav-item" id="nav-news">Latest News</a></li>
+                <li><a onclick="showSection('politics')" class="nav-item" id="nav-politics">Politics</a></li>
+                <li><a onclick="showSection('business')" class="nav-item" id="nav-business">Business</a></li>
+                <li><a onclick="showSection('contact')" class="nav-item" id="nav-contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- HOME SECTION -->
+        <section id="home" class="page-section active-section">
+            <div class="hero">
+                <div>
+                    <h1>Truth First.</h1>
+                    <p>Your reliable source for Philippine news and global updates.</p>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Trending Stories</h2>
+            <div class="news-grid">
+                <!-- News Item 1 -->
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1526304640152-92e19620243e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="News Image" class="news-img">
+                    <div class="news-content">
+                        <span class="tag">Politics</span>
+                        <h3 class="news-title">Senate Passes New Bill</h3>
+                        <p class="news-desc">Legislators agree on the historic measure aimed at helping local businesses.</p>
+                    </div>
+                </article>
+                <!-- News Item 2 -->
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="News Image" class="news-img">
+                    <div class="news-content">
+                        <span class="tag">Economy</span>
+                        <h3 class="news-title">Market Hits All-Time High</h3>
+                        <p class="news-desc">Stocks rally as investors respond positively to the quarterly earnings report.</p>
+                    </div>
+                </article>
+                <!-- News Item 3 -->
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="News Image" class="news-img">
+                    <div class="news-content">
+                        <span class="tag">Technology</span>
+                        <h3 class="news-title">New Digital Infrastructure</h3>
+                        <p class="news-desc">The government unveils a roadmap for nationwide 5G connectivity.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- LATEST NEWS SECTION -->
+        <section id="news" class="page-section">
+            <h2 class="section-title">Latest News</h2>
+            <div class="news-grid">
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="News Image" class="news-img">
+                    <div class="news-content">
+                        <span class="tag">Breaking</span>
+                        <h3 class="news-title">Weather Update: Typhoon Approaches</h3>
+                        <p class="news-desc"> PAGASA advises coastal areas to prepare for heavy rains and strong winds.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="News Image" class="news-img">
+                    <div class="news-content">
+                        <span class="tag">Sports</span>
+                        <h3 class="news-title">National Team Qualifies</h3>
+                        <p class="news-desc">A historic win in the qualifiers sends fans into a celebration across the metro.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <img src="https://images.unsplash.com/photo-1541872703-74c5963631df?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="News Image" class="news-img">
+                    <div class="news-content">
+                        <span class="tag">World</span>
+                        <h3 class="news-title">Global Summit Concludes</h3>
+                        <p class="news-desc">World leaders sign a new agreement on climate change initiatives.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- POLITICS SECTION -->
+        <section id="politics" class="page-section">
+            <h2 class="section-title">Politics</h2>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Session Opens with Heated Debate</h3>
+                        <p class="news-desc">Lawmakers clash over the proposed budget for the upcoming fiscal year.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Election Updates</h3>
+                        <p class="news-desc">Campaign trails heat up as candidates make their rounds in the provinces.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- BUSINESS SECTION -->
+        <section id="business" class="page-section">
+            <h2 class="section-title">Business</h2>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">BPO Industry Growth</h3>
+                        <p class="news-desc">The sector sees a 10% increase in revenue compared to last year.</p>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Real Estate Trends 2024</h3>
+                        <p class="news-desc">Housing prices stabilize as new developments launch in key cities.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTACT US SECTION -->
+        <section id="contact" class="page-section">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-wrapper">
+                <p style="margin-bottom: 20px;">Have a tip or a concern? Reach out to the Tulfo Bentequatro team.</p>
+                
+                <form id="contactForm" onsubmit="handleContact(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="Tip">News Tip</option>
+                            <option value="Concern">Customer Concern</option>
+                            <option value="Advertise">Advertising</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Tulfo Bentequatro News Portal. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Functionality -->
+    <script>
+        // Function to handle navigation switching
+        function showSection(sectionId) {
+            // 1. Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active-section');
+            });
+
+            // 2. Show the selected section
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.classList.add('active-section');
+            }
+
+            // 3. Update Navigation Active State
+            const navLinks = document.querySelectorAll('.nav-item');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find the nav link corresponding to the section and add active class
+            const activeLink = document.getElementById('nav-' + sectionId);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // 4. Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Function to handle Contact Form submission
+        function handleContact(event) {
+            event.preventDefault(); // Prevent actual page reload
+
+            // Get values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            // Simulate sending data
+            alert(`Thank you, ${name}! \nWe have received your message from ${email}.\nOur team will review it shortly.`);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+        }
+    </script>
+
+</body>
+</html>
